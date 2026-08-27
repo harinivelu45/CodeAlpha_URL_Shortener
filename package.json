@@ -1,0 +1,22 @@
+{
+  "name": "linkforge-monorepo",
+  "version": "1.0.0",
+  "description": "LinkForge - Modern, Production-Quality URL Shortener Web Application",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "start": "cd backend && npm start"
+  },
+  "keywords": [
+    "linkforge",
+    "url-shortener",
+    "react",
+    "express",
+    "mongodb",
+    "tailwind"
+  ],
+  "author": "LinkForge Team",
+  "license": "MIT"
+}

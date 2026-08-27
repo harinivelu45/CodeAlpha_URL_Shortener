@@ -1,0 +1,29 @@
+{
+  "name": "linkforge-backend",
+  "version": "1.0.0",
+  "description": "Production-ready REST API for LinkForge URL Shortener with Supabase PostgreSQL",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "url-shortener",
+    "express",
+    "supabase",
+    "postgresql",
+    "nanoid"
+  ],
+  "author": "LinkForge Team",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "nanoid": "^5.0.9"
+  }
+}
