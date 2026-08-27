@@ -1,49 +1,93 @@
-# LinkForge – Modern URL Shortener & Link Management Engine
+# LinkForge — URL Shortener
 
-![LinkForge Banner](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80)
-
-**LinkForge** is a full-stack, production-quality URL shortener application engineered for speed, security, and developer clarity. It features an intuitive dark-slate SaaS interface, collision-resistant 6-character short link generation, custom slugs, instant downloadable QR codes, and real-time click analytics backed by Express.js and MongoDB.
+LinkForge is a full-stack URL shortening platform that allows users to convert long URLs into short, shareable links. It includes custom short codes, QR code generation, URL history, analytics, responsive UI, and mobile-friendly link redirection.
 
 ---
 
-## 🌟 Features
+## 🔗 Live Demo & Links
 
-- **⚡ Sub-Millisecond Redirection**: Fast lookup engine indexed on MongoDB collections for instant routing.
-- **🏷️ Custom Slugs & Aliases**: Create memorable, human-readable short links (e.g., `/my-portfolio`) or use automatic 6-character codes.
-- **📊 Real-Time Telemetry & Analytics**:
-  - Total shortened URLs count.
-  - Total user redirection clicks.
-  - Average clicks per URL.
-  - Top performing links leaderboard with visual ratio bars.
-  - Recently generated links activity feed.
-- **📱 Dynamic QR Code Generator**: Generate high-contrast, downloadable PNG QR codes for mobile scanning or marketing flyers.
-- **📋 One-Click Copy & Confetti UX**: Instant clipboard copy with animated toasts and celebration particle effects.
-- **🛡️ Production-Grade Security**:
-  - **Helmet** for secure HTTP header enforcement.
-  - Strict **CORS** policy with configurable origins.
-  - Input validation and protocol normalization (`http://` / `https://` / domain checks).
-  - Centralized error handling and 404 fallbacks.
-- **🎨 Premium Modern SaaS Interface**: Built with Tailwind CSS, Lucide icons, glassmorphism surfaces, and responsive layouts for mobile, tablet, and desktop.
+- **Live Demo**: [https://linkforge-pearl-sigma.vercel.app/](https://linkforge-pearl-sigma.vercel.app/)
+- **Backend API**: [https://linkforge-backend-xjlo.onrender.com](https://linkforge-backend-xjlo.onrender.com)
+- **GitHub Repository**: [https://github.com/harinivelu45/CodeAlpha_URL_Shortener](https://github.com/harinivelu45/CodeAlpha_URL_Shortener)
+
+---
+
+## 📖 Project Description
+
+**LinkForge** is a full-stack URL shortening platform that allows users to convert long URLs into short, shareable links. It includes custom short codes, QR code generation, URL history, analytics, responsive UI, and mobile-friendly link redirection. The platform features an intuitive interface powered by React and Vite, supported by a robust Node.js and Express REST API with Supabase PostgreSQL as the database backend.
+
+---
+
+## ✨ Features
+
+- **Shorten long URLs**: Instantly convert lengthy URLs into clean, manageable short links.
+- **Generate unique short links**: High-entropy, collision-resistant unique short codes using Nanoid.
+- **Custom short codes / aliases**: Set personalized, memorable aliases (e.g., `my-link`) for custom branding.
+- **URL validation**: Comprehensive client and server-side validation ensuring valid URL formats and protocols.
+- **One-click copy**: Seamless clipboard copying with instant visual feedback.
+- **QR code generation**: Automatic, high-contrast QR code rendering for all shortened URLs.
+- **QR code download**: Export and download generated QR codes directly as PNG files.
+- **Direct short-link testing**: Test and open shortened links directly from the interface.
+- **URL history**: Comprehensive log of all generated links with searchable and filterable views.
+- **Search and sorting**: Filter links by title, code, or original URL, with flexible sorting capabilities.
+- **Delete shortened URLs**: Easily remove old or unneeded shortened URLs from history.
+- **Click tracking**: Real-time tracking that logs and updates click counts on every link visit.
+- **Analytics dashboard**: Visual overview of platform metrics including total URLs, total clicks, and average clicks.
+- **Top links leaderboard**: Highlights highest-performing links ranked by click volume.
+- **Recent activity**: Live feed displaying recently created URLs and their current status.
+- **Responsive mobile-first interface**: Modern, accessible UI tailored for mobile, tablet, and desktop viewports.
+- **Mobile QR scanning and redirection**: Scan QR codes with any mobile camera to trigger immediate redirection.
+- **REST API**: Clean, modular Express.js endpoints for URL shortening, redirection, and analytics.
+- **Supabase PostgreSQL database**: Persistent, cloud-hosted relational database storing URL records and click metrics.
+- **Production deployment**: Fully configured and deployed for live use across Vercel, Render, and Supabase.
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **Framework**: React 18
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS (Dark slate theme, custom glass panels, glow accents)
-- **Icons**: Lucide React
-- **Routing**: React Router v6
-- **HTTP Client**: Axios (with response interceptors and standardized error handling)
-- **Visuals & QR**: `qrcode`, `canvas-confetti`
+- **React** — Component-based UI library
+- **Vite** — High-performance frontend build tool and development server
+- **Tailwind CSS** — Utility-first styling framework for responsive design
+- **React Router** — Client-side declarative routing
+- **Axios** — HTTP client for REST API communication
+- **Lucide React** — Icon suite
+- **QRCode (`qrcode`)** — Dynamic client-side QR code generation
+- **Canvas Confetti (`canvas-confetti`)** — UI celebration particle animations
 
 ### Backend
-- **Runtime**: Node.js (ES Modules)
-- **Framework**: Express.js
-- **Database**: Supabase PostgreSQL (`public.urls`) via `@supabase/supabase-js`
-- **Shortcode Engine**: `nanoid` (alphanumeric collision-resistant generator)
-- **Security & Logging**: `helmet`, `cors`, `morgan`, `dotenv`
+- **Node.js** — JavaScript runtime environment
+- **Express.js** — Fast, unopinionated web framework for Node.js
+- **REST API** — JSON-based endpoints for link management and telemetry
+- **Helmet** — Security middleware for setting HTTP response headers
+- **CORS** — Middleware enabling secure Cross-Origin Resource Sharing
+- **Nanoid** — Collision-resistant, URL-friendly unique ID generator
+
+### Database
+- **Supabase PostgreSQL** — Managed relational database for persistent storage of URLs and click counts
+
+### Deployment
+- **Vercel** — Production frontend hosting and CDN
+- **Render** — Production backend web service hosting
+- **Supabase** — Managed cloud PostgreSQL database hosting
+
+---
+
+## 🏗️ Architecture
+
+### High-Level Architecture
+```
+User  ──►  React/Vite Frontend  ──►  Express REST API  ──►  Supabase PostgreSQL
+```
+
+### Shortened URL Redirection Flow
+```
+User  ──►  Short Link (e.g., /xyz123)
+      ──►  Render Backend
+      ──►  Supabase lookup / click tracking (clicks + 1)
+      ──►  HTTP redirect (302)
+      ──►  Original URL
+```
 
 ---
 
@@ -53,61 +97,81 @@
 CodeAlpha_URL_Shortener/
 ├── backend/
 │   ├── config/
-│   │   └── db.js                 # Resilient MongoDB connection logic
 │   ├── controllers/
-│   │   ├── urlController.js      # URL CRUD, code generator, and redirect handler
-│   │   └── analyticsController.js# Aggregate statistics controller
 │   ├── middleware/
-│   │   ├── errorHandler.js       # Centralized error handler and 404 catcher
-│   │   └── validator.js          # URL format and custom slug validation
 │   ├── models/
-│   │   └── Url.js                # Mongoose Schema with click counter & virtuals
 │   ├── routes/
-│   │   ├── urlRoutes.js          # /api/urls endpoints
-│   │   ├── analyticsRoutes.js    # /api/analytics endpoints
-│   │   └── redirectRoutes.js     # /:shortCode root redirection route
 │   ├── utils/
-│   │   └── codeGenerator.js      # Custom alphabet Nanoid generator
-│   ├── .env                      # Active environment configuration
-│   ├── .env.example              # Environment variables template
-│   ├── package.json              # Backend dependencies
-│   └── server.js                 # Express server bootstrap
+│   ├── server.js
+│   └── package.json
 ├── frontend/
 │   ├── public/
-│   │   └── favicon.svg           # Brand logo SVG
 │   ├── src/
 │   │   ├── api/
-│   │   │   └── urlApi.js         # Centralized Axios API service layer
 │   │   ├── components/
-│   │   │   ├── Analytics.jsx     # Statistics cards & leaderboard
-│   │   │   ├── FeatureCards.jsx  # SaaS capability cards
-│   │   │   ├── Footer.jsx        # Production footer
-│   │   │   ├── HeroSection.jsx   # Hero banner with trust badges
-│   │   │   ├── HowItWorks.jsx    # Visual 3-step workflow
-│   │   │   ├── Navbar.jsx        # Navigation with real-time API health monitor
-│   │   │   ├── QrModal.jsx       # Canvas QR code viewer & PNG exporter
-│   │   │   ├── Toast.jsx         # Animated toast notification manager
-│   │   │   ├── UrlHistory.jsx    # Searchable, filterable history table
-│   │   │   └── UrlShortener.jsx  # Core shortener workspace form
 │   │   ├── pages/
-│   │   │   ├── AnalyticsPage.jsx # Dedicated analytics dashboard
-│   │   │   ├── HistoryPage.jsx   # Dedicated link history archive
-│   │   │   ├── HomePage.jsx      # Integrated landing & shortener page
-│   │   │   ├── NotFoundPage.jsx  # 404 page
-│   │   │   └── WorkspacePage.jsx # Focused shortener studio
-│   │   ├── App.jsx               # React Router configuration
-│   │   ├── index.css             # Tailwind directives & custom CSS
-│   │   └── main.jsx              # Application bootstrap
-│   ├── .env                      # Active frontend environment variables
-│   ├── .env.example              # Frontend environment variables template
-│   ├── index.html                # HTML entry template
-│   ├── package.json              # Frontend dependencies
-│   ├── postcss.config.js         # PostCSS configuration
-│   ├── tailwind.config.js        # Tailwind theme configuration
-│   └── vite.config.js            # Vite configuration with /api proxy
-├── package.json                  # Root monorepo script runner
-└── README.md                     # Documentation
+│   │   └── utils/
+│   ├── vite.config.js
+│   └── package.json
+├── .gitignore
+├── README.md
+└── package.json
 ```
+
+---
+
+## 🚀 Local Development
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [npm](https://www.npmjs.com/) (bundled with Node.js)
+- A [Supabase](https://supabase.com/) account and project for PostgreSQL storage
+
+---
+
+### Backend Setup
+
+1. Navigate to the `backend` directory:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create your environment file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+4. Start the backend development server:
+   ```bash
+   npm run dev
+   ```
+   *The backend will run at `http://localhost:5000`.*
+
+---
+
+### Frontend Setup
+
+1. Navigate to the `frontend` directory in a new terminal:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create your environment file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+4. Start the frontend development server:
+   ```bash
+   npm run dev
+   ```
+   *The frontend will launch at `http://localhost:5173`.*
+
+> **Important**: Environment variables must be configured using the provided `.env.example` files. Actual `.env` files contain sensitive secrets and must not be committed to Git.
 
 ---
 
@@ -115,179 +179,108 @@ CodeAlpha_URL_Shortener/
 
 ### Backend Configuration (`backend/.env`)
 
-```env
-PORT=5000
-HOST=0.0.0.0
-CLIENT_URL=http://localhost:5173
-BASE_URL=http://localhost:5000
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your_supabase_publishable_or_anon_key
-```
-> **Mobile LAN Testing Tip**: To enable mobile phone testing on the same Wi-Fi, set `BASE_URL=http://<YOUR_LAPTOP_LAN_IP>:5000` (e.g. `http://192.168.1.15:5000`).
+| Variable | Description | Example / Placeholder |
+| :--- | :--- | :--- |
+| `NODE_ENV` | Runtime environment mode | `development` |
+| `PORT` | Port number for the Express server | `5000` |
+| `HOST` | Network host interface binding | `0.0.0.0` |
+| `CLIENT_URL` | Frontend origin URL for CORS validation | `http://localhost:5173` |
+| `BASE_URL` | Base URL used to assemble redirection links | `http://localhost:5000` |
+| `SUPABASE_URL` | URL of the Supabase PostgreSQL project | `https://your-project-id.supabase.co` |
+| `SUPABASE_KEY` | Supabase publishable/service key | `your_supabase_api_key_placeholder` |
 
 ### Frontend Configuration (`frontend/.env`)
 
-```env
-VITE_API_BASE_URL=http://localhost:5000/api
-VITE_PUBLIC_BASE_URL=http://localhost:5000
-VITE_BASE_URL=http://localhost:5000
-```
-> **Mobile QR Code Scanning Tip**: Set `VITE_PUBLIC_BASE_URL=http://<YOUR_LAPTOP_LAN_IP>:5000` in `frontend/.env`. When scanning generated QR codes on a mobile device, the phone will seamlessly connect to the laptop's LinkForge server over the local network.
+| Variable | Description | Example / Placeholder |
+| :--- | :--- | :--- |
+| `VITE_API_BASE_URL` | Base endpoint URL for backend API requests | `http://localhost:5000/api` |
+| `VITE_PUBLIC_BASE_URL` | Base URL for generated short links & QR codes | `http://localhost:5000` |
+| `VITE_BASE_URL` | Fallback base URL for the backend service | `http://localhost:5000` |
 
 ---
 
-## 🚀 Quick Start Guide
+## 📡 API Endpoints
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- [MongoDB](https://www.mongodb.com/) (Optional: an in-memory fallback runs automatically if local MongoDB is not running)
-
-### 1. Backend Setup
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-*The backend will start at `http://localhost:5000`.*
-
-### 2. Frontend Setup
-
-In a new terminal window:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-*The frontend will launch at `http://localhost:5173`.*
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Health check endpoint returning API service status and timestamp. |
+| `POST` | `/api/urls` | Creates a new shortened URL with optional custom alias code. |
+| `GET` | `/api/urls` | Retrieves a list of all stored shortened URLs with metadata. |
+| `GET` | `/api/urls/:shortCode` | Fetches details and click metrics for a specific short code. |
+| `DELETE` | `/api/urls/:id` | Deletes a shortened URL record by its database ID. |
+| `GET` | `/api/analytics` | Provides aggregate telemetry: total links, total clicks, averages, top links, and recent activity. |
+| `GET` | `/:shortCode` | Looks up the target URL, increments the click counter, and issues an HTTP redirect (302) to the original URL. |
 
 ---
 
-## 📡 REST API Documentation
+## 🌐 Deployment
 
-### 1. Create Shortened URL
-- **Endpoint**: `POST /api/urls`
-- **Request Body**:
-```json
-{
-  "originalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-  "customCode": "mdn-js",
-  "title": "MDN JavaScript Docs"
-}
-```
-- **Response (201 Created)**:
-```json
-{
-  "success": true,
-  "message": "URL shortened successfully",
-  "data": {
-    "_id": "66c7482f81c9a...",
-    "originalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    "shortCode": "mdn-js",
-    "title": "MDN JavaScript Docs",
-    "clicks": 0,
-    "createdAt": "2026-08-22T13:40:00.000Z",
-    "updatedAt": "2026-08-22T13:40:00.000Z",
-    "shortUrl": "http://localhost:5000/mdn-js"
-  },
-  "shortUrl": "http://localhost:5000/mdn-js"
-}
-```
+LinkForge is fully deployed and operational across cloud environments:
+
+- **Frontend**: Deployed and hosted on **Vercel** ([https://linkforge-pearl-sigma.vercel.app/](https://linkforge-pearl-sigma.vercel.app/))
+- **Backend**: Deployed as a web service on **Render** ([https://linkforge-backend-xjlo.onrender.com](https://linkforge-backend-xjlo.onrender.com))
+- **Database**: Managed and hosted on **Supabase PostgreSQL**
+
+The production React frontend communicates over HTTPS with the deployed Render Express API, which interfaces directly with Supabase PostgreSQL for persistent link records and analytics.
 
 ---
 
-### 2. List All Shortened URLs
-- **Endpoint**: `GET /api/urls`
-- **Response (200 OK)**:
-```json
-{
-  "success": true,
-  "count": 1,
-  "data": [
-    {
-      "_id": "66c7482f81c9a...",
-      "originalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-      "shortCode": "mdn-js",
-      "title": "MDN JavaScript Docs",
-      "clicks": 5,
-      "createdAt": "2026-08-22T13:40:00.000Z",
-      "shortUrl": "http://localhost:5000/mdn-js"
-    }
-  ]
-}
-```
+## 🛡️ Security
+
+- **Helmet Security Headers**: Configured to secure HTTP response headers against web vulnerabilities.
+- **CORS Configuration**: Restricts cross-origin resource requests to authorized client origins.
+- **Input Validation**: Strict validation and sanitization on URL format and custom short-code slug patterns.
+- **Environment Variables for Secrets**: Database credentials and sensitive keys are maintained outside source files.
+- **Git Protection**: `.env` files are explicitly excluded via `.gitignore` to prevent secret leakage.
+- **Short-Code Collision Handling**: Checks and manages uniqueness of short codes and aliases to avoid conflicts.
 
 ---
 
-### 3. Get Single URL Information
-- **Endpoint**: `GET /api/urls/:shortCode`
-- **Response (200 OK)**:
-```json
-{
-  "success": true,
-  "data": {
-    "_id": "66c7482f81c9a...",
-    "originalUrl": "https://developer.mozilla.org/...",
-    "shortCode": "mdn-js",
-    "clicks": 5
-  }
-}
-```
+## 🧪 Testing
+
+The platform has undergone end-to-end verification:
+- **Frontend Production Build**: Tested successfully via Vite build pipeline with zero bundling errors.
+- **Backend Health Check**: Verified via `GET /api/health`, returning an online operational status.
+- **URL Shortening**: Tested for both auto-generated Nanoid codes and custom alias inputs.
+- **QR Code Generation**: Tested dynamic QR code canvas rendering and PNG export downloads.
+- **Mobile QR Scanning & Redirection**: Verified scanning QR codes via mobile cameras with successful destination redirection.
+- **Supabase Connection**: Verified persistent database operations, data retrieval, and atomic click incrementation.
 
 ---
 
-### 4. Redirect to Destination
-- **Direct Link**: `GET http://localhost:5000/:shortCode`
-- **API Endpoint**: `GET /api/urls/:shortCode/redirect`
-- **Behavior**: Atomically increments click counter (`clicks + 1`) and issues an HTTP 302 redirect to `originalUrl`.
+## 📸 Screenshots
+
+*(Screenshots can be added later as needed)*
+
+- **Home / URL Shortener** — Main shortener input interface with customization options.
+- **Shortened URL Result** — Generated short link card with copy and action buttons.
+- **QR Code Modal** — QR code visualization dialog with PNG download capability.
+- **URL History** — Searchable table showing all generated URLs and stats.
+- **Analytics Dashboard** — Metric cards, top links leaderboard, and recent activity timeline.
+- **Mobile View** — Responsive mobile layout for on-the-go link generation and QR scanning.
 
 ---
 
-### 5. Delete URL
-- **Endpoint**: `DELETE /api/urls/:id`
-- **Response (200 OK)**:
-```json
-{
-  "success": true,
-  "message": "URL deleted successfully",
-  "data": {
-    "id": "66c7482f81c9a...",
-    "shortCode": "mdn-js"
-  }
-}
-```
+## 🔮 Future Improvements
+
+- User authentication
+- Expiring links
+- Advanced analytics
+- Rate limiting
+- Custom domains
+- Link expiration
+- API keys
 
 ---
 
-### 6. Aggregate Analytics
-- **Endpoint**: `GET /api/analytics`
-- **Response (200 OK)**:
-```json
-{
-  "success": true,
-  "data": {
-    "totalUrls": 12,
-    "totalClicks": 148,
-    "avgClicks": 12.3,
-    "maxClicks": 45,
-    "topUrls": [ ... ],
-    "recentUrls": [ ... ]
-  }
-}
-```
+## 👤 Author
 
----
-
-## 🔮 Future Enhancements
-
-- [ ] Password-protected short links with encrypted access.
-- [ ] Link expiration dates and automated self-destructing links.
-- [ ] Geographic and device-type breakdown charts.
-- [ ] UTM parameter builder for social marketing campaigns.
-- [ ] Multi-user authentication & workspace team sharing.
+**Harini Velmurugan**  
+GitHub: [@harinivelu45](https://github.com/harinivelu45)
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
+No license has been specified.
+
